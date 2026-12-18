@@ -1,132 +1,79 @@
 # 🐾 CadastroPet — Sistema de Cadastro de Animais
 
-![Django](https://img.shields.io/badge/Django-4.x-092E20?logo=django&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?logo=bootstrap&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Ativo-brightgreen)
+Cadastro simples de animais (nome e espécie): cadastrar, listar, buscar, editar e excluir.
+Tem duas formas de correr, com armazenamento diferente — escolha consciente:
 
-**CadastroPet** é um sistema de cadastro de animais desenvolvido com Django e Bootstrap. O projeto foi estruturado seguindo as melhores práticas de desenvolvimento, incluindo segurança com variáveis de ambiente e uma interface moderna e responsiva.
+| Modo | Onde corre | Onde ficam os dados |
+|---|---|---|
+| **Django** (original) | O seu computador/servidor (`manage.py runserver`) | SQLite (`db.sqlite3`) no servidor |
+| **Web + PWA estática** (`public/`) | Hosting estático gratuito (ex.: Vercel) | **Só no dispositivo** (localStorage do navegador) |
 
-## 🛠️ Tecnologia
+> A versão web **não** fala com o Django: o backend Django + SQLite não corre em hosting
+> estático gratuito, por isso a PWA guarda tudo localmente e diz isso na própria página.
+> Limpar os dados do navegador apaga os registos dessa versão. Não há contas nem sincronização.
+> Sem autenticação em nenhum dos modos: é um projeto de estudo/uso local, não exponha a
+> versão Django à internet sem adicionar login.
 
-| Camada      | Tecnologia                                    |
-|-------------|-----------------------------------------------|
-| **Backend** | Python 3, Django                              |
-| **Frontend**| HTML5, CSS3, JavaScript, Bootstrap 5          |
-| **Banco**   | SQLite (padrão Django)                        |
-| **Segurança**| `python-dotenv` para variáveis de ambiente   |
+## Django (local)
 
-## 🚀 Funcionalidades
+Pré-requisitos: Python 3.10+ e pip.
 
-- **Cadastro de Animais** — Adicione novos animais informando nome e espécie.
-- **Listagem Dinâmica** — Visualize todos os animais cadastrados em uma tabela moderna.
-- **Edição** — Atualize as informações de animais já cadastrados.
-- **Exclusão** — Remova registros do sistema com confirmação via modal.
-- **Design Responsivo** — Interface limpa e moderna que se adapta a diferentes dispositivos.
-- **Templates Reutilizáveis** — Base template com herança para maintainability.
+```bash
+git clone https://github.com/mannowell/CadastroPet.git
+cd CadastroPet
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env            # edite: SECRET_KEY própria e DEBUG=True
+python manage.py migrate
+python manage.py createsuperuser   # opcional, para /admin/
+python manage.py runserver
+```
 
-## 📋 Pré-requisitos
+Abra `http://127.0.0.1:8000/` — cadastro em `/`, lista em `/animais/`, admin em `/admin/`.
+Sem `SECRET_KEY` e com `DEBUG=False`, o arranque falha com erro claro (de propósito).
+Nunca commite o `.env` nem o `db.sqlite3` (ambos estão no `.gitignore`).
 
-- Python 3.10+
-- pip (gerenciador de pacotes)
-- Git
+## Web + PWA (estática, instalável)
 
-## 📦 Instalação e Configuração
+```bash
+python3 scripts/generate-icons.py     # gera public/icons/*.png (não commitados)
+python3 -m http.server -d public 8080 # ou qualquer servidor estático
+```
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/mannowell/CadastroPet.git
-   cd CadastroPet
-   ```
+Abra `http://127.0.0.1:8080/`. No telemóvel, depois de publicado num hosting HTTPS,
+instale pelo navegador (iPhone/Safari: Partilhar → Adicionar ao ecrã principal).
+O service worker guarda só o app shell; os animais ficam no localStorage.
+Deploy na Vercel (plano gratuito): `vercel.json` já define build dos ícones e
+`outputDirectory: public`.
 
-2. **Crie e ative um ambiente virtual (recomendado):**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # Linux/macOS
-   # venv\Scripts\activate    # Windows
-   ```
+## Testes
 
-3. **Instale as dependências:**
-   ```bash
-   pip install django python-dotenv
-   ```
+```bash
+SECRET_KEY=teste DEBUG=True python manage.py test   # 12 testes Django
+node --test tests/utils.test.mjs                    # 6 testes da lógica da PWA
+```
 
-4. **Configure as variáveis de ambiente:**
-   ```bash
-   cp .env.example .env
-   # Edite .env com sua SECRET_KEY e configurações de DEBUG
-   ```
-
-5. **Execute as migrações:**
-   ```bash
-   python manage.py migrate
-   ```
-
-6. **Crie um superusuário (opcional, para acessar o admin):**
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-7. **Inicie o servidor:**
-   ```bash
-   python manage.py runserver
-   ```
-
-8. **Acesse:**
-   Abra o navegador em `http://127.0.0.1:8000/`.
-
-## 📁 Estrutura do Projeto
+## Estrutura
 
 ```
 CadastroPet/
-├── app/                          # Aplicação principal Django
-│   ├── migrations/               # Migrações do banco de dados
-│   │   └── 0001_initial.py       # Migração inicial do model Animal
-│   ├── templates/animais/        # Templates HTML
-│   │   ├── base.html             # Template base (navbar, includes)
-│   │   ├── home.html             # Página inicial com listagem
-│   │   ├── usuarios.html         # Página de cadastro/edição
-│   │   └── edicao.html           # Página de edição
-│   ├── admin.py                  # Configuração do Django Admin
-│   ├── apps.py                   # Configuração da aplicação
-│   ├── models.py                 # Model Animal (nome, espécie, etc.)
-│   ├── tests.py                  # Testes da aplicação
-│   └── views.py                  # Views (CRUD completo)
-├── projeto/                      # Configurações do projeto Django
-│   ├── settings.py               # Settings (DB, apps, middleware)
-│   ├── urls.py                   # Rotas principais
-│   ├── wsgi.py                   # Configuração WSGI
-│   └── asgi.py                   # Configuração ASGI
-├── manage.py                     # CLI do Django
-├── .env.example                  # Exemplo de variáveis de ambiente
-├── .gitignore
-└── README.md
+├── app/                  # app Django: models, views (CRUD validado), admin, testes
+│   ├── migrations/       # 0001–0003
+│   └── templates/animais/  # base, home (cadastro), usuarios (lista), edicao
+├── projeto/              # settings (env), urls (incl. /admin/), wsgi/asgi
+├── public/               # PWA estática: index.html, app.js, utils.js, sw.js, manifest
+├── scripts/generate-icons.py
+├── tests/utils.test.mjs
+├── requirements.txt      # Django 5.2.20 + python-dotenv (versões testadas)
+├── vercel.json
+└── .env.example
 ```
 
-## 💻 Uso
+## Autor
 
-- **Página inicial (`/`):** Lista todos os animais cadastrados com opções de editar e excluir.
-- **Cadastrar animal:** Preencha o formulário com nome e espécie, clique em "Cadastrar".
-- **Editar animal:** Clique em "Editar" na linha do animal, atualize os dados e salve.
-- **Excluir animal:** Clique em "Excluir", confirme no modal de confirmação.
-- **Admin Django (`/admin`):** Acesse com superusuário para gerenciamento avançado.
+**Wellison Oliveira (mannowell)** — GitHub: [mannowell](https://github.com/mannowell)
 
-## 🤝 Contribuindo
+## Licença
 
-Contribuições são bem-vindas! Siga os passos abaixo:
-
-1. Faça um **fork** do projeto.
-2. Crie uma **branch** para sua feature: `git checkout -b feature/minha-feature`
-3. **Commit** suas alterações: `git commit -m 'feat: adiciona nova feature'`
-4. **Push** para a branch: `git push origin feature/minha-feature`
-5. Abra um **Pull Request**.
-
-## 👨‍💻 Autor
-
-**Wellison Oliveira (mannowell)**
-GitHub: [mannowell](https://github.com/mannowell)
-
-## 📄 Licença
-
-Este projeto está sob a licença [MIT](LICENSE).
+[MIT](LICENSE)

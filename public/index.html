@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CadastroPet — Cadastro de Animais</title>
+<meta name="description" content="Cadastro de animais (nome e espécie) guardado só neste dispositivo. Versão web instalável do CadastroPet.">
+<meta name="theme-color" content="#1e293b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>🐾 CadastroPet</h1></header>
+<main>
+  <p class="aviso" role="note"><strong>Modo local:</strong> esta versão web guarda os animais
+  <strong>só neste dispositivo</strong> (localStorage). Não há servidor nem conta: limpar os
+  dados do navegador apaga os registos. A versão Django do repositório usa SQLite no servidor local.</p>
+
+  <section class="card">
+    <h2 id="form-titulo">Cadastrar animal</h2>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <form id="form">
+      <label for="nome">Nome do animal</label>
+      <input id="nome" name="nome" type="text" maxlength="255" placeholder="Ex: Rex" required>
+      <label for="especie">Espécie</label>
+      <input id="especie" name="especie" type="text" maxlength="255" placeholder="Ex: Cachorro" required>
+      <div class="acoes">
+        <button type="submit" id="guardar" class="primario">Cadastrar</button>
+        <button type="button" id="cancelar" hidden>Cancelar edição</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Animais cadastrados <span id="contagem"></span></h2>
+    <label for="busca">Buscar</label>
+    <input id="busca" type="search" placeholder="Nome ou espécie">
+    <p id="vazio" class="vazio">Nenhum animal cadastrado ainda neste dispositivo.</p>
+    <div class="tabela-wrap">
+    <table id="tabela" hidden>
+      <thead><tr><th>ID</th><th>Nome</th><th>Espécie</th><th>Ações</th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
