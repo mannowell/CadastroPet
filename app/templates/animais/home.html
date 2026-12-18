@@ -4,15 +4,16 @@
     <div class="col-md-6">
         <div class="card p-4 shadow-sm">
             <h1 class="text-center mb-4">Cadastro de Animal</h1>
+            {% if erro %}<div class="alert alert-danger" role="alert">{{ erro }}</div>{% endif %}
             <form action="{% url 'ls_animais' %}" method="post">
                 {% csrf_token %}
                 <div class="mb-3">
-                    <label class="form-label">Nome do Animal</label>
-                    <input name="animal" class="form-control" type="text" placeholder="Ex: Rex" required>
+                    <label class="form-label" for="animal">Nome do Animal</label>
+                    <input id="animal" name="animal" class="form-control" type="text" maxlength="255" value="{{ nome|default:'' }}" placeholder="Ex: Rex" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Espécie</label>
-                    <input name="especie" class="form-control" type="text" placeholder="Ex: Cachorro" required>
+                    <label class="form-label" for="especie">Espécie</label>
+                    <input id="especie" name="especie" class="form-control" type="text" maxlength="255" value="{{ especie|default:'' }}" placeholder="Ex: Cachorro" required>
                 </div>
                 <div class="d-grid">
                     <button class="btn btn-primary">Cadastrar Agora</button>

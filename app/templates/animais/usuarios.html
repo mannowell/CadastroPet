@@ -23,7 +23,7 @@
                             <td>{{animal.especie}}</td>
                             <td class="text-end">
                                 <a href="{% url 'editar_animal' animal.id_animal %}" class="btn btn-sm btn-outline-info me-1">Editar</a>
-                                <a href="{% url 'deletar_animal' animal.id_animal %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir este animal?')">Excluir</a>
+                                <form action="{% url 'deletar_animal' animal.id_animal %}" method="post" class="d-inline" onsubmit="return confirm('Excluir este animal?')">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button></form>
                             </td>
                         </tr>
                         {% empty %}

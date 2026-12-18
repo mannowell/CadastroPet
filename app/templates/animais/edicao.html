@@ -4,15 +4,16 @@
 <div class="container mt-5">
     <div class="card shadow-lg p-4">
         <h2 class="text-center mb-4">Editar Animal</h2>
+        {% if erro %}<div class="alert alert-danger" role="alert">{{ erro }}</div>{% endif %}
         <form action="{% url 'editar_animal' animal.id_animal %}" method="post">
             {% csrf_token %}
             <div class="mb-3">
                 <label for="animal" class="form-label">Nome</label>
-                <input name="animal" value="{{animal.nome}}" class="form-control" type="text" required>
+                <input id="animal" name="animal" value="{{animal.nome}}" class="form-control" type="text" maxlength="255" required>
             </div>
             <div class="mb-3">
                 <label for="especie" class="form-label">Espécie</label>
-                <input name="especie" value="{{animal.especie}}" class="form-control" type="text" required>
+                <input id="especie" name="especie" value="{{animal.especie}}" class="form-control" type="text" maxlength="255" required>
             </div>
             <div class="d-flex justify-content-between">
                 <a href="{% url 'ls_animais' %}" class="btn btn-secondary">Cancelar</a>
