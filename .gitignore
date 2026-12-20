@@ -29,3 +29,7 @@ ENV/
 .vscode/
 .idea/
 *.swp
+staticfiles/
+public/icons/*.png
+.env.*
+!.env.example

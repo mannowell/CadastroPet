@@ -1,0 +1,16 @@
+{
+  "background_color": "#f8fafc",
+  "description": "Cadastro de animais (nome e espécie) guardado só neste dispositivo.",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png" },
+    { "purpose": "maskable", "sizes": "512x512", "src": "icons/icon-maskable-512.png", "type": "image/png" }
+  ],
+  "lang": "pt-BR",
+  "name": "CadastroPet — Cadastro de Animais",
+  "scope": ".",
+  "short_name": "CadastroPet",
+  "start_url": ".",
+  "theme_color": "#1e293b"
+}
